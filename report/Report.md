@@ -41,11 +41,13 @@ The same fastest-team decision can have different downstream consequences. Sendi
 | Weighted score                     | 5,367 | 5,343 | 5,423 |
 | Mean response time for served calls (s) | 525.10 | 531.55 | 517.96 |
 
-**Evidence for the authors to inspect.** Day 1 (zero-based) records 335 calls handled for fastest and 329 for learned. Day 4 records 25 and 30 critical incidents handled respectively. Per-day counts by priority and the raw delay sums are supplied in `results/evaluation.csv`. The current state representation omits unit locations and specific skill shortages. Eight evaluation days in one city and one training seed leave uncertainty about performance across other cities and independently trained tables.
+**Day-level tradeoff.** On evaluation day 1 (zero-based), I prefer the fastest-team baseline. It handled 335 of the 456 calls, six more than Q-learning. Q-learning handled one additional critical incident (26 versus 25). For this day, I give more weight to the six additional calls served. Across all eight days the learned policy handled 12 more calls, including eight more critical incidents, than the baseline.
+
+**Limits of the comparison.** Each mean response time covers only the calls that policy served. The two policies can serve different calls, so the pooled means alone cannot establish that the same callers received faster service. Eight days from one city and one training seed also leave uncertainty about how well this result generalizes.
 
 \newpage
 
-**Authors' testing, observations and critical reflection — complete personally before submission.** Record the checks you personally reran and one result you traced to a dispatch record. Using the per-day results, explain a tradeoff you observed. Discuss why a mean calculated only on handled calls can change when a different set of incidents is served. Identify which explanation you verified and which remains a hypothesis.
+**Checking shifts and team skills.** My proposed check was to verify that each dispatched responder is on duty and that the team covers the required skills. In the corresponding automated test, a call at second 5 requires skills x and y. The simulator first sees it at its next tick, second 60, when the responder with skill y also starts their shift. Both responders depart at 60. Their travel times are 10 and 20 seconds, so the full team arrives at 80, meets the deadline of 100 and records a response time of 75 seconds. Both become free at 90 after ten seconds of service. The test passed in the assistant-run suite. A separate passing test rejects a team whose last member arrives after the deadline and accepts one responder who has both skills.
 
 # 3. Proposed improvement under a changed shift requirement
 
@@ -59,10 +61,10 @@ A targeted check would put one responder exactly at the return boundary, then in
 
 \newpage
 
-# LLM disclosure · authors to verify before submission
+# LLM disclosure
 
 ChatGPT with the GPT-6-based Codex assistant was used to interpret the brief, inspect the first project and lecture materials, design and implement the extension, write tests, run training and evaluation, aggregate outputs, and draft the English report. This includes substantive drafting and language editing. The first substantive prompt for Assignment 2 was:
 
 > Bekijk de vereisten van Assignment 2 en analyseer hoe we ons bestaande emergency-response-systeem uit Assignment 1 kunnen uitbreiden. Welke onderdelen moeten we aanpassen voor meerdere vaardigheden en shifts, en hoe kunnen we Q-learning integreren zonder de bestaande architectuur volledig te veranderen? Stel een stapsgewijs implementatieplan voor en leg de belangrijkste ontwerpkeuzes uit
 
-The assistant ran the test suite, regenerated the tables and evaluated the frozen model on the same days as the fixed rules. Counts in the report are derived from the supplied CSV files. These are assistant-run checks. Before submitting, document the authors' own verification, other tools or earlier prompts if applicable, and the final scope of any LLM-assisted editing.
+The author supplied the proposed check on shifts and skills and the interpretation of the day 1 tradeoff. The assistant translated that interpretation, ran the 16 automated tests, reproduced training and frozen evaluation, and checked the reported day 1 counts against the evaluation CSV.
