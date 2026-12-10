@@ -61,8 +61,8 @@ A targeted check would put one responder exactly at the return boundary, then in
 
 # LLM disclosure · authors to verify before submission
 
-ChatGPT with the GPT-6-based Codex assistant was used to interpret the brief, inspect the first project and lecture materials, design and implement the extension, write tests, run training and evaluation, aggregate outputs, and draft the English report. This includes substantive drafting and language editing. The first substantive prompt visible in this conversation was:
+ChatGPT with the GPT-6-based Codex assistant was used to interpret the brief, inspect the first project and lecture materials, design and implement the extension, write tests, run training and evaluation, aggregate outputs, and draft the English report. This includes substantive drafting and language editing. The first substantive prompt for Assignment 2 was:
 
-> wat moet ik hier doen leg de assignment uit
+> Bekijk de vereisten van Assignment 2 en analyseer hoe we ons bestaande emergency-response-systeem uit Assignment 1 kunnen uitbreiden. Welke onderdelen moeten we aanpassen voor meerdere vaardigheden en shifts, en hoe kunnen we Q-learning integreren zonder de bestaande architectuur volledig te veranderen? Stel een stapsgewijs implementatieplan voor en leg de belangrijkste ontwerpkeuzes uit
 
 The assistant ran the test suite, regenerated the tables and evaluated the frozen model on the same days as the fixed rules. Counts in the report are derived from the supplied CSV files. These are assistant-run checks. Before submitting, document the authors' own verification, other tools or earlier prompts if applicable, and the final scope of any LLM-assisted editing.
